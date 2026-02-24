@@ -1,35 +1,36 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
-import { ChevronLeft, ShoppingBag, MapPin, Truck, Edit2 } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { ChevronLeft, ShoppingBag, MapPin, Truck, Edit2 } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 export default function Checkout() {
   const navigate = useNavigate();
   const { items, total } = useCart();
-  const [deliveryMode] = useState('pickup'); // En production, récupérer depuis un contexte
-  const [promoCode, setPromoCode] = useState('');
+  const [deliveryMode] = useState("pickup"); // En production, récupérer depuis un contexte
+  const [promoCode, setPromoCode] = useState("");
   const [promoApplied, setPromoApplied] = useState(false);
   const [discount, setDiscount] = useState(0);
 
-  const deliveryFee = deliveryMode === 'delivery' ? 3.00 : deliveryMode === 'drone' ? 5.00 : 0;
+  const deliveryFee =
+    deliveryMode === "delivery" ? 3.0 : deliveryMode === "drone" ? 5.0 : 0;
   const subtotal = total;
   const finalTotal = subtotal + deliveryFee - discount;
 
   const handleApplyPromo = () => {
-    if (promoCode.toUpperCase() === 'GALETTE10') {
+    if (promoCode.toUpperCase() === "GALETTE10") {
       setDiscount(subtotal * 0.1);
       setPromoApplied(true);
     } else {
-      alert('Code promo invalide');
+      alert("Code promo invalide");
     }
   };
 
   const handleContinue = () => {
     if (items.length === 0) {
-      alert('Votre panier est vide');
+      alert("Votre panier est vide");
       return;
     }
-    navigate('/payment-checkout');
+    navigate("/payment-checkout");
   };
 
   return (
@@ -41,7 +42,9 @@ export default function Checkout() {
             <Link to="/delivery" className="cursor-pointer">
               <ChevronLeft className="size-[24px] text-black" />
             </Link>
-            <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic text-[18px] text-black">Récapitulatif</p>
+            <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic text-[18px] text-black">
+              Récapitulatif
+            </p>
             <div className="w-[24px]" />
           </div>
         </div>
@@ -50,19 +53,27 @@ export default function Checkout() {
         <div className="relative shrink-0 w-full px-[20px] py-[20px]">
           <div className="flex items-center justify-center gap-[10px]">
             <div className="bg-[#ffc219] content-stretch flex items-center justify-center rounded-[50px] size-[30px]">
-              <p className="font-['IBM_Plex_Sans:Regular',sans-serif] leading-[normal] not-italic text-[13px] text-white">1</p>
+              <p className="font-['IBM_Plex_Sans:Regular',sans-serif] leading-[normal] not-italic text-[13px] text-white">
+                1
+              </p>
             </div>
             <div className="bg-[#ffc219] h-[5px] w-[63px]" />
             <div className="bg-[#ffc219] content-stretch flex items-center justify-center rounded-[50px] size-[30px]">
-              <p className="font-['IBM_Plex_Sans:Regular',sans-serif] leading-[normal] not-italic text-[13px] text-white">2</p>
+              <p className="font-['IBM_Plex_Sans:Regular',sans-serif] leading-[normal] not-italic text-[13px] text-white">
+                2
+              </p>
             </div>
             <div className="bg-[#ffc219] h-[5px] w-[63px]" />
             <div className="bg-[#ffc219] content-stretch flex items-center justify-center rounded-[50px] size-[30px]">
-              <p className="font-['IBM_Plex_Sans:Regular',sans-serif] leading-[normal] not-italic text-[13px] text-white">3</p>
+              <p className="font-['IBM_Plex_Sans:Regular',sans-serif] leading-[normal] not-italic text-[13px] text-white">
+                3
+              </p>
             </div>
             <div className="bg-[#c5c5c5] h-[5px] w-[63px]" />
             <div className="bg-[#c5c5c5] content-stretch flex items-center justify-center rounded-[50px] size-[30px]">
-              <p className="font-['IBM_Plex_Sans:Regular',sans-serif] leading-[normal] not-italic text-[13px] text-black">4</p>
+              <p className="font-['IBM_Plex_Sans:Regular',sans-serif] leading-[normal] not-italic text-[13px] text-black">
+                4
+              </p>
             </div>
           </div>
         </div>
@@ -74,11 +85,18 @@ export default function Checkout() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-[10px]">
                 <ShoppingBag className="size-[20px] text-[#FFC219]" />
-                <p className="font-['Poppins:Medium',sans-serif] text-[16px] text-black">Ma commande</p>
+                <p className="font-['Poppins:Medium',sans-serif] text-[16px] text-black">
+                  Ma commande
+                </p>
               </div>
-              <Link to="/cart" className="flex items-center gap-[5px] text-[#FFC219] hover:text-[#FFD145]">
+              <Link
+                to="/cart"
+                className="flex items-center gap-[5px] text-[#FFC219] hover:text-[#FFD145]"
+              >
                 <Edit2 className="size-[16px]" />
-                <span className="font-['Poppins:Regular',sans-serif] text-[13px]">Modifier</span>
+                <span className="font-['Poppins:Regular',sans-serif] text-[13px]">
+                  Modifier
+                </span>
               </Link>
             </div>
 
@@ -87,8 +105,12 @@ export default function Checkout() {
               {items.map((item) => (
                 <div key={item.id} className="flex justify-between items-start">
                   <div className="flex-1">
-                    <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">{item.name}</p>
-                    <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">Quantité: {item.quantity}</p>
+                    <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">
+                      {item.name}
+                    </p>
+                    <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">
+                      Quantité: {item.quantity}
+                    </p>
                   </div>
                   <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">
                     {(item.price * item.quantity).toFixed(2)}€
@@ -103,11 +125,18 @@ export default function Checkout() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-[10px]">
                 <MapPin className="size-[20px] text-[#FFC219]" />
-                <p className="font-['Poppins:Medium',sans-serif] text-[16px] text-black">Mode de livraison</p>
+                <p className="font-['Poppins:Medium',sans-serif] text-[16px] text-black">
+                  Mode de livraison
+                </p>
               </div>
-              <Link to="/delivery" className="flex items-center gap-[5px] text-[#FFC219] hover:text-[#FFD145]">
+              <Link
+                to="/delivery"
+                className="flex items-center gap-[5px] text-[#FFC219] hover:text-[#FFD145]"
+              >
                 <Edit2 className="size-[16px]" />
-                <span className="font-['Poppins:Regular',sans-serif] text-[13px]">Modifier</span>
+                <span className="font-['Poppins:Regular',sans-serif] text-[13px]">
+                  Modifier
+                </span>
               </Link>
             </div>
 
@@ -118,10 +147,16 @@ export default function Checkout() {
                 </div>
                 <div>
                   <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">
-                    {deliveryMode === 'pickup' ? 'À emporter' : deliveryMode === 'dine-in' ? 'Sur place' : deliveryMode === 'drone' ? 'Livraison par Drone 🚁' : 'Livraison'}
+                    {deliveryMode === "pickup"
+                      ? "À emporter"
+                      : deliveryMode === "dine-in"
+                        ? "Sur place"
+                        : deliveryMode === "drone"
+                          ? "Livraison par Drone 🚁"
+                          : "Livraison"}
                   </p>
                   <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">
-                    12 Place au Beurre, 29000 Quimper
+                    12 Place au Beurre, 53000 Laval
                   </p>
                   <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">
                     Prêt dans 15-20 minutes
@@ -133,7 +168,9 @@ export default function Checkout() {
 
           {/* Promo Code */}
           <div className="space-y-[12px]">
-            <p className="font-['Poppins:Medium',sans-serif] text-[16px] text-black">Code promo</p>
+            <p className="font-['Poppins:Medium',sans-serif] text-[16px] text-black">
+              Code promo
+            </p>
             <div className="flex gap-[10px]">
               <input
                 type="text"
@@ -148,7 +185,7 @@ export default function Checkout() {
                 disabled={promoApplied || !promoCode}
                 className="px-[20px] py-[12px] bg-[#FFC219] hover:bg-[#FFD145] text-white rounded-[8px] font-['Poppins:Medium',sans-serif] text-[14px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {promoApplied ? '✓ Appliqué' : 'Appliquer'}
+                {promoApplied ? "✓ Appliqué" : "Appliquer"}
               </button>
             </div>
             {promoApplied && (
@@ -163,28 +200,44 @@ export default function Checkout() {
           {/* Price Summary */}
           <div className="bg-[#FFF9E6] border-2 border-[#FFC219] rounded-[12px] p-[20px] space-y-[12px]">
             <div className="flex justify-between items-center">
-              <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-black">Sous-total</p>
-              <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">{subtotal.toFixed(2)}€</p>
+              <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-black">
+                Sous-total
+              </p>
+              <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">
+                {subtotal.toFixed(2)}€
+              </p>
             </div>
 
             {deliveryFee > 0 && (
               <div className="flex justify-between items-center">
-                <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-black">Frais de livraison</p>
-                <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">{deliveryFee.toFixed(2)}€</p>
+                <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-black">
+                  Frais de livraison
+                </p>
+                <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">
+                  {deliveryFee.toFixed(2)}€
+                </p>
               </div>
             )}
 
             {discount > 0 && (
               <div className="flex justify-between items-center">
-                <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-[#52FB1E]">Réduction (-10%)</p>
-                <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-[#52FB1E]">-{discount.toFixed(2)}€</p>
+                <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-[#52FB1E]">
+                  Réduction (-10%)
+                </p>
+                <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-[#52FB1E]">
+                  -{discount.toFixed(2)}€
+                </p>
               </div>
             )}
 
             <div className="border-t border-[#FFC219] pt-[12px]">
               <div className="flex justify-between items-center">
-                <p className="font-['Poppins:Bold',sans-serif] text-[18px] text-black">Total</p>
-                <p className="font-['Poppins:Bold',sans-serif] text-[24px] text-[#FFC219]">{finalTotal.toFixed(2)}€</p>
+                <p className="font-['Poppins:Bold',sans-serif] text-[18px] text-black">
+                  Total
+                </p>
+                <p className="font-['Poppins:Bold',sans-serif] text-[24px] text-[#FFC219]">
+                  {finalTotal.toFixed(2)}€
+                </p>
               </div>
             </div>
           </div>

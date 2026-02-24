@@ -1,12 +1,12 @@
-import { Link } from 'react-router';
-import { 
-  Package, 
-  User, 
-  CreditCard, 
-  Tag, 
-  Bell, 
-  HelpCircle, 
-  Info, 
+import { Link } from "react-router";
+import {
+  Package,
+  User,
+  CreditCard,
+  Tag,
+  Bell,
+  HelpCircle,
+  Info,
   LogOut,
   ChevronRight,
   Star,
@@ -14,53 +14,83 @@ import {
   Award,
   ShoppingBag,
   Settings,
-  Heart
-} from 'lucide-react';
+  Heart,
+} from "lucide-react";
 import imgFrame7 from "figma:asset/2a881293add6d3d3072225e8910d1cad7e905f76.png";
-import BottomNav from '../components/BottomNav';
+import BottomNav from "../components/BottomNav";
 
 // Mock user data - en production, récupérer depuis l'API
 const userData = {
-  name: 'Jean-Pierre Pkolda',
-  email: 'jeanpierre.pkolda@gmail.com',
-  memberSince: 'Février 2024',
-  level: 'Gold',
+  name: "Jean-Pierre Pkolda",
+  email: "jeanpierre.pkolda@gmail.com",
+  memberSince: "Février 2024",
+  level: "Gold",
   points: 2450,
   totalOrders: 47,
   totalSpent: 3000,
-  favoriteItem: 'La Complète Royal',
+  favoriteItem: "La Complète Royal",
 };
 
 const stats = [
-  { label: 'Commandes', value: userData.totalOrders, icon: ShoppingBag, color: '#FFC219' },
-  { label: 'Points fidélité', value: userData.points, icon: Star, color: '#52FB1E' },
-  { label: 'Dépensé', value: `${userData.totalSpent}€`, icon: TrendingUp, color: '#FF6B6B' },
+  {
+    label: "Commandes",
+    value: userData.totalOrders,
+    icon: ShoppingBag,
+    color: "#FFC219",
+  },
+  {
+    label: "Points fidélité",
+    value: userData.points,
+    icon: Star,
+    color: "#52FB1E",
+  },
+  {
+    label: "Dépensé",
+    value: `${userData.totalSpent}€`,
+    icon: TrendingUp,
+    color: "#FF6B6B",
+  },
 ];
 
 const menuSections = [
   {
-    title: 'Mon compte',
+    title: "Mon compte",
     items: [
-      { label: 'Mes commandes', icon: Package, link: '/orders', badge: '3 en cours' },
-      { label: 'Mes informations', icon: User, link: '/info' },
-      { label: 'Moyens de paiement', icon: CreditCard, link: '/payment', badge: '2 cartes' },
-      { label: 'Adresses', icon: Settings, link: '/info', badge: '1 adresse' },
+      {
+        label: "Mes commandes",
+        icon: Package,
+        link: "/orders",
+        badge: "3 en cours",
+      },
+      { label: "Mes informations", icon: User, link: "/info" },
+      {
+        label: "Moyens de paiement",
+        icon: CreditCard,
+        link: "/payment",
+        badge: "2 cartes",
+      },
+      { label: "Adresses", icon: Settings, link: "/info", badge: "1 adresse" },
     ],
   },
   {
-    title: 'Avantages',
+    title: "Avantages",
     items: [
-      { label: 'Cartes de promotion', icon: Tag, link: '/promo', badge: '5 disponibles' },
-      { label: 'Programme fidélité', icon: Award, link: '/promo' },
-      { label: 'Mes favoris', icon: Heart, link: '/menu', badge: '8 galettes' },
+      {
+        label: "Cartes de promotion",
+        icon: Tag,
+        link: "/promo",
+        badge: "5 disponibles",
+      },
+      { label: "Programme fidélité", icon: Award, link: "/promo" },
+      { label: "Mes favoris", icon: Heart, link: "/menu", badge: "8 galettes" },
     ],
   },
   {
-    title: 'Paramètres',
+    title: "Paramètres",
     items: [
-      { label: 'Notifications', icon: Bell, link: '/notifications' },
-      { label: "Besoin d'aide", icon: HelpCircle, link: '/help' },
-      { label: 'À propos', icon: Info, link: '/about' },
+      { label: "Notifications", icon: Bell, link: "/notifications" },
+      { label: "Besoin d'aide", icon: HelpCircle, link: "/help" },
+      { label: "À propos", icon: Info, link: "/about" },
     ],
   },
 ];
@@ -75,19 +105,21 @@ export default function Account() {
             {/* Profile section */}
             <div className="flex items-center gap-[15px] mb-[20px]">
               <div className="relative">
-                <img 
-                  alt="Profile" 
-                  className="rounded-full size-[80px] object-cover border-4 border-white shadow-lg" 
-                  src={imgFrame7} 
+                <img
+                  alt="Profile"
+                  className="rounded-full size-[80px] object-cover border-4 border-white shadow-lg"
+                  src={imgFrame7}
                 />
                 <div className="absolute -bottom-1 -right-1 bg-[#52FB1E] rounded-full p-[6px] border-2 border-white shadow-md">
                   <Award className="size-[16px] text-white" />
                 </div>
               </div>
-              
+
               <div className="flex-1">
                 <div className="flex items-center gap-[8px] mb-[4px]">
-                  <p className="font-['Poppins:Bold',sans-serif] text-[20px] text-white">{userData.name}</p>
+                  <p className="font-['Poppins:Bold',sans-serif] text-[20px] text-white">
+                    {userData.name}
+                  </p>
                 </div>
                 <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-white/90 mb-[4px]">
                   {userData.email}
@@ -110,13 +142,16 @@ export default function Account() {
               {stats.map((stat, index) => {
                 const Icon = stat.icon;
                 return (
-                  <div 
+                  <div
                     key={index}
                     className="bg-white/95 backdrop-blur-sm rounded-[12px] p-[12px] text-center shadow-md"
                   >
                     <div className="flex justify-center mb-[6px]">
                       <div className="bg-[#FFF9E6] rounded-full p-[8px]">
-                        <Icon className="size-[18px]" style={{ color: stat.color }} />
+                        <Icon
+                          className="size-[18px]"
+                          style={{ color: stat.color }}
+                        />
                       </div>
                     </div>
                     <p className="font-['Poppins:Bold',sans-serif] text-[16px] text-black mb-[2px]">
@@ -138,7 +173,7 @@ export default function Account() {
                 <p className="font-['Poppins:Bold',sans-serif] text-[14px] text-[#666] uppercase tracking-wide px-[5px]">
                   {section.title}
                 </p>
-                
+
                 <div className="bg-white rounded-[15px] shadow-sm border border-[#E5E5E5] overflow-hidden">
                   {section.items.map((item, itemIndex) => {
                     const Icon = item.icon;
@@ -147,7 +182,9 @@ export default function Account() {
                         key={itemIndex}
                         to={item.link}
                         className={`flex items-center justify-between p-[16px] hover:bg-[#FFF9E6] transition-colors ${
-                          itemIndex !== section.items.length - 1 ? 'border-b border-[#F5F5F5]' : ''
+                          itemIndex !== section.items.length - 1
+                            ? "border-b border-[#F5F5F5]"
+                            : ""
                         }`}
                       >
                         <div className="flex items-center gap-[15px]">
@@ -184,7 +221,7 @@ export default function Account() {
                     <p className="font-['Poppins:Bold',sans-serif] text-[15px] text-black">
                       Programme fidélité
                     </p>
-                    <p className="font-['Poppins:Regular',sans-serif] text-[11px] text-[#666]">
+                    <p className="font-['Poppins:Bold',sans-serif] text-[11px] text-[#666]">
                       Niveau Gold
                     </p>
                   </div>
@@ -197,7 +234,7 @@ export default function Account() {
               {/* Progress bar */}
               <div className="mb-[10px]">
                 <div className="bg-[#E5E5E5] rounded-[10px] h-[10px] overflow-hidden">
-                  <div 
+                  <div
                     className="bg-gradient-to-r from-[#FFC219] to-[#FFD145] h-full rounded-[10px] transition-all duration-500"
                     style={{ width: `${(userData.points % 3000) / 30}%` }}
                   />
@@ -206,9 +243,10 @@ export default function Account() {
 
               <div className="flex items-center justify-between">
                 <p className="font-['Poppins:Regular',sans-serif] text-[11px] text-[#666]">
-                  {3000 - (userData.points % 3000)} points pour le niveau Platinum
+                  {3000 - (userData.points % 3000)} points pour le niveau
+                  Platinum
                 </p>
-                <Link 
+                <Link
                   to="/promo"
                   className="font-['Poppins:Bold',sans-serif] text-[11px] text-[#FFC219] hover:underline"
                 >
@@ -232,7 +270,7 @@ export default function Account() {
                     Commandée 12 fois
                   </p>
                 </div>
-                <Link 
+                <Link
                   to="/menu"
                   className="bg-[#FFC219] hover:bg-[#FFD145] rounded-[10px] px-[15px] py-[10px] font-['Poppins:Medium',sans-serif] text-[12px] text-white transition-colors"
                 >
@@ -253,10 +291,10 @@ export default function Account() {
             {/* Version */}
             <div className="text-center py-[20px]">
               <p className="font-['Poppins:Regular',sans-serif] text-[11px] text-[#999]">
-                Click & Galette v2.1.0
+                Click & Galette v1.0.0
               </p>
               <p className="font-['Poppins:Regular',sans-serif] text-[10px] text-[#CCC] mt-[4px]">
-                Made with ❤️ in Bretagne
+                Made with ❤️ in France
               </p>
             </div>
           </div>

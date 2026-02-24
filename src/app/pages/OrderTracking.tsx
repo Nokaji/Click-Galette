@@ -1,9 +1,25 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router';
-import { ChevronLeft, Package, Truck, Home, CheckCircle, Clock, MapPin, Phone, User, CreditCard } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { Link } from "react-router";
+import {
+  ChevronLeft,
+  Package,
+  Truck,
+  Home,
+  CheckCircle,
+  Clock,
+  MapPin,
+  Phone,
+  User,
+  CreditCard,
+} from "lucide-react";
 
-type OrderStatus = 'confirmed' | 'preparing' | 'ready' | 'in-transit' | 'delivered';
-type DeliveryMode = 'delivery' | 'pickup' | 'dine-in' | 'drone';
+type OrderStatus =
+  | "confirmed"
+  | "preparing"
+  | "ready"
+  | "in-transit"
+  | "delivered";
+type DeliveryMode = "delivery" | "pickup" | "dine-in" | "drone";
 
 interface OrderData {
   orderNumber: string;
@@ -24,61 +40,73 @@ interface OrderData {
 
 // Mock data - en production, récupérer depuis l'API
 const mockOrder: OrderData = {
-  orderNumber: '283947',
-  status: 'preparing',
-  deliveryMode: 'drone',
-  estimatedTime: '10 minutes',
-  address: '15 Rue de la République, 29000 Quimper',
-  customerName: 'Jean Dupont',
-  customerPhone: '+33 6 12 34 56 78',
+  orderNumber: "283947",
+  status: "preparing",
+  deliveryMode: "drone",
+  estimatedTime: "10 minutes",
+  address: "15 Rue de la République, 53000 Laval",
+  customerName: "Jean Dupont",
+  customerPhone: "+33 6 12 34 56 78",
   items: [
-    { name: 'La Complète Royal', quantity: 2, price: 9.50 },
-    { name: 'Crêpe Nutella', quantity: 1, price: 4.50 },
-    { name: 'Cidre Brut', quantity: 2, price: 3.50 },
+    { name: "La Complète Royal", quantity: 2, price: 9.5 },
+    { name: "Crêpe Nutella", quantity: 1, price: 4.5 },
+    { name: "Cidre Brut", quantity: 2, price: 3.5 },
   ],
-  subtotal: 30.50,
-  deliveryFee: 5.00,
+  subtotal: 30.5,
+  deliveryFee: 5.0,
   discount: 3.05,
   total: 32.45,
-  paymentMethod: 'Carte ••••4242',
-  orderTime: '14:23',
+  paymentMethod: "Carte ••••4242",
+  orderTime: "14:23",
 };
 
 const statusSteps = [
-  { id: 'confirmed', label: 'Commande confirmée', icon: CheckCircle },
-  { id: 'preparing', label: 'En préparation', icon: Package },
-  { id: 'ready', label: 'Prête', icon: Clock },
-  { id: 'in-transit', label: 'En livraison', icon: Truck },
-  { id: 'delivered', label: 'Livrée', icon: Home },
+  { id: "confirmed", label: "Commande confirmée", icon: CheckCircle },
+  { id: "preparing", label: "En préparation", icon: Package },
+  { id: "ready", label: "Prête", icon: Clock },
+  { id: "in-transit", label: "En livraison", icon: Truck },
+  { id: "delivered", label: "Livrée", icon: Home },
 ];
 
 const getStatusIndex = (status: OrderStatus): number => {
-  return statusSteps.findIndex(step => step.id === status);
+  return statusSteps.findIndex((step) => step.id === status);
 };
 
 const getDeliveryModeLabel = (mode: DeliveryMode): string => {
   switch (mode) {
-    case 'delivery': return 'Livraison classique';
-    case 'drone': return 'Livraison par drone';
-    case 'pickup': return 'À emporter';
-    case 'dine-in': return 'Sur place';
-    default: return 'Livraison';
+    case "delivery":
+      return "Livraison classique";
+    case "drone":
+      return "Livraison par drone";
+    case "pickup":
+      return "À emporter";
+    case "dine-in":
+      return "Sur place";
+    default:
+      return "Livraison";
   }
 };
 
 const getDeliveryModeIcon = (mode: DeliveryMode): string => {
   switch (mode) {
-    case 'delivery': return '🚗';
-    case 'drone': return '🚁';
-    case 'pickup': return '🛍️';
-    case 'dine-in': return '🍽️';
-    default: return '📦';
+    case "delivery":
+      return "🚗";
+    case "drone":
+      return "🚁";
+    case "pickup":
+      return "🛍️";
+    case "dine-in":
+      return "🍽️";
+    default:
+      return "📦";
   }
 };
 
 export default function OrderTracking() {
   const [order] = useState<OrderData>(mockOrder);
-  const [currentStatusIndex, setCurrentStatusIndex] = useState(getStatusIndex(order.status));
+  const [currentStatusIndex, setCurrentStatusIndex] = useState(
+    getStatusIndex(order.status),
+  );
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   // Simuler la progression de la commande
@@ -115,7 +143,11 @@ export default function OrderTracking() {
               Suivi de commande
             </p>
             <button onClick={handleRefresh} className="cursor-pointer">
-              <div className={`text-[24px] ${isRefreshing ? 'animate-spin' : ''}`}>🔄</div>
+              <div
+                className={`text-[24px] ${isRefreshing ? "animate-spin" : ""}`}
+              >
+                🔄
+              </div>
             </button>
           </div>
         </div>
@@ -126,15 +158,22 @@ export default function OrderTracking() {
           <div className="bg-gradient-to-br from-[#FFF9E6] to-[#FFE8A3] rounded-[15px] p-[20px] border border-[#FFC219] shadow-md">
             <div className="flex items-center justify-between mb-[12px]">
               <div>
-                <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">Commande</p>
-                <p className="font-['Poppins:Bold',sans-serif] text-[24px] text-[#FFC219]">#{order.orderNumber}</p>
+                <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">
+                  Commande
+                </p>
+                <p className="font-['Poppins:Bold',sans-serif] text-[24px] text-[#FFC219]">
+                  #{order.orderNumber}
+                </p>
               </div>
-              <div className="text-[40px]">{getDeliveryModeIcon(order.deliveryMode)}</div>
+              <div className="text-[40px]">
+                {getDeliveryModeIcon(order.deliveryMode)}
+              </div>
             </div>
             <div className="flex items-center gap-[8px] bg-white/60 rounded-[8px] px-[12px] py-[8px]">
               <Clock className="size-[16px] text-[#FFC219]" />
               <p className="font-['Poppins:Medium',sans-serif] text-[13px] text-black">
-                Commandée à {order.orderTime} • Arrivée estimée : {order.estimatedTime}
+                Commandée à {order.orderTime} • Arrivée estimée :{" "}
+                {order.estimatedTime}
               </p>
             </div>
           </div>
@@ -143,36 +182,50 @@ export default function OrderTracking() {
           <div className="bg-white rounded-[15px] p-[20px] border-2 border-[#E5E5E5] shadow-sm">
             <div className="flex items-center gap-[12px] mb-[15px]">
               <div className="bg-[#FFF9E6] rounded-full p-[12px]">
-                {order.deliveryMode === 'delivery' && <Truck className="size-[24px] text-[#FFC219]" />}
-                {order.deliveryMode === 'drone' && <span className="text-[24px]">🚁</span>}
-                {order.deliveryMode === 'pickup' && <Package className="size-[24px] text-[#FFC219]" />}
-                {order.deliveryMode === 'dine-in' && <span className="text-[24px]">🍽️</span>}
+                {order.deliveryMode === "delivery" && (
+                  <Truck className="size-[24px] text-[#FFC219]" />
+                )}
+                {order.deliveryMode === "drone" && (
+                  <span className="text-[24px]">🚁</span>
+                )}
+                {order.deliveryMode === "pickup" && (
+                  <Package className="size-[24px] text-[#FFC219]" />
+                )}
+                {order.deliveryMode === "dine-in" && (
+                  <span className="text-[24px]">🍽️</span>
+                )}
               </div>
               <div>
                 <p className="font-['Poppins:Bold',sans-serif] text-[16px] text-black">
                   {getDeliveryModeLabel(order.deliveryMode)}
                 </p>
                 <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">
-                  {order.deliveryMode === 'dine-in' ? 'Service à table' : order.deliveryMode === 'pickup' ? 'Retrait au restaurant' : 'Livraison à domicile'}
+                  {order.deliveryMode === "dine-in"
+                    ? "Service à table"
+                    : order.deliveryMode === "pickup"
+                      ? "Retrait au restaurant"
+                      : "Livraison à domicile"}
                 </p>
               </div>
             </div>
 
-            {(order.deliveryMode === 'delivery' || order.deliveryMode === 'drone') && order.address && (
-              <div className="bg-[#F8F8F8] rounded-[10px] p-[12px] flex items-start gap-[10px]">
-                <MapPin className="size-[18px] text-[#FFC219] mt-[2px] flex-shrink-0" />
-                <div>
-                  <p className="font-['Poppins:Medium',sans-serif] text-[13px] text-black mb-[2px]">
-                    Adresse de livraison
-                  </p>
-                  <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">
-                    {order.address}
-                  </p>
+            {(order.deliveryMode === "delivery" ||
+              order.deliveryMode === "drone") &&
+              order.address && (
+                <div className="bg-[#F8F8F8] rounded-[10px] p-[12px] flex items-start gap-[10px]">
+                  <MapPin className="size-[18px] text-[#FFC219] mt-[2px] flex-shrink-0" />
+                  <div>
+                    <p className="font-['Poppins:Medium',sans-serif] text-[13px] text-black mb-[2px]">
+                      Adresse de livraison
+                    </p>
+                    <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">
+                      {order.address}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {order.deliveryMode === 'pickup' && (
+            {order.deliveryMode === "pickup" && (
               <div className="bg-[#F8F8F8] rounded-[10px] p-[12px] flex items-start gap-[10px]">
                 <MapPin className="size-[18px] text-[#FFC219] mt-[2px] flex-shrink-0" />
                 <div>
@@ -180,14 +233,15 @@ export default function OrderTracking() {
                     Lieu de retrait
                   </p>
                   <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">
-                    Click & Galette<br />
+                    Click & Galette
+                    <br />
                     12 Place au Beurre, 29000 Quimper
                   </p>
                 </div>
               </div>
             )}
 
-            {order.deliveryMode === 'dine-in' && (
+            {order.deliveryMode === "dine-in" && (
               <div className="bg-[#F8F8F8] rounded-[10px] p-[12px] flex items-start gap-[10px]">
                 <MapPin className="size-[18px] text-[#FFC219] mt-[2px] flex-shrink-0" />
                 <div>
@@ -195,8 +249,10 @@ export default function OrderTracking() {
                     Restaurant
                   </p>
                   <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">
-                    Click & Galette<br />
-                    12 Place au Beurre, 29000 Quimper<br />
+                    Click & Galette
+                    <br />
+                    12 Place au Beurre, 29000 Quimper
+                    <br />
                     Table N° à confirmer sur place
                   </p>
                 </div>
@@ -209,7 +265,7 @@ export default function OrderTracking() {
             <p className="font-['Poppins:Bold',sans-serif] text-[16px] text-black mb-[20px]">
               État de la commande
             </p>
-            
+
             <div className="relative">
               {statusSteps.map((step, index) => {
                 const Icon = step.icon;
@@ -225,46 +281,57 @@ export default function OrderTracking() {
                         <div
                           className={`rounded-full p-[12px] transition-all duration-500 ${
                             isCompleted
-                              ? 'bg-[#FFC219] shadow-md'
-                              : 'bg-[#F5F5F5] border-2 border-[#E5E5E5]'
-                          } ${isCurrent ? 'animate-pulse' : ''}`}
+                              ? "bg-[#FFC219] shadow-md"
+                              : "bg-[#F5F5F5] border-2 border-[#E5E5E5]"
+                          } ${isCurrent ? "animate-pulse" : ""}`}
                         >
                           <Icon
                             className={`size-[24px] transition-colors ${
-                              isCompleted ? 'text-white' : 'text-[#CCC]'
+                              isCompleted ? "text-white" : "text-[#CCC]"
                             }`}
                           />
                         </div>
-                        
+
                         {!isLast && (
                           <div
                             className={`w-[2px] h-[60px] transition-all duration-500 ${
-                              index < currentStatusIndex ? 'bg-[#FFC219]' : 'bg-[#E5E5E5]'
+                              index < currentStatusIndex
+                                ? "bg-[#FFC219]"
+                                : "bg-[#E5E5E5]"
                             }`}
                           />
                         )}
                       </div>
 
                       {/* Content */}
-                      <div className={`flex-1 ${isLast ? '' : 'pb-[20px]'}`}>
+                      <div className={`flex-1 ${isLast ? "" : "pb-[20px]"}`}>
                         <p
                           className={`font-['Poppins:Medium',sans-serif] text-[15px] transition-colors ${
-                            isCompleted ? 'text-black' : 'text-[#999]'
+                            isCompleted ? "text-black" : "text-[#999]"
                           }`}
                         >
                           {step.label}
                         </p>
-                        
+
                         {isCurrent && (
                           <div className="mt-[8px] bg-[#FFF9E6] border border-[#FFC219] rounded-[8px] px-[12px] py-[8px]">
                             <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">
-                              {step.id === 'confirmed' && '✅ Votre commande a été confirmée'}
-                              {step.id === 'preparing' && '👨‍🍳 Nos chefs préparent votre commande avec soin'}
-                              {step.id === 'ready' && '✨ Votre commande est prête !'}
-                              {step.id === 'in-transit' && order.deliveryMode === 'drone' && '🚁 Le drone est en route vers vous !'}
-                              {step.id === 'in-transit' && order.deliveryMode === 'delivery' && '🚗 Livraison en cours'}
-                              {step.id === 'in-transit' && order.deliveryMode === 'pickup' && '📦 Prêt à être récupéré'}
-                              {step.id === 'delivered' && '🎉 Bon appétit !'}
+                              {step.id === "confirmed" &&
+                                "✅ Votre commande a été confirmée"}
+                              {step.id === "preparing" &&
+                                "👨‍🍳 Nos chefs préparent votre commande avec soin"}
+                              {step.id === "ready" &&
+                                "✨ Votre commande est prête !"}
+                              {step.id === "in-transit" &&
+                                order.deliveryMode === "drone" &&
+                                "🚁 Le drone est en route vers vous !"}
+                              {step.id === "in-transit" &&
+                                order.deliveryMode === "delivery" &&
+                                "🚗 Livraison en cours"}
+                              {step.id === "in-transit" &&
+                                order.deliveryMode === "pickup" &&
+                                "📦 Prêt à être récupéré"}
+                              {step.id === "delivered" && "🎉 Bon appétit !"}
                             </p>
                           </div>
                         )}
@@ -287,15 +354,22 @@ export default function OrderTracking() {
             <p className="font-['Poppins:Bold',sans-serif] text-[16px] text-black mb-[15px]">
               Détails de la commande
             </p>
-            
+
             <div className="space-y-[12px]">
               {order.items.map((item, index) => (
-                <div key={index} className="flex items-center justify-between py-[8px] border-b border-[#F5F5F5] last:border-0">
+                <div
+                  key={index}
+                  className="flex items-center justify-between py-[8px] border-b border-[#F5F5F5] last:border-0"
+                >
                   <div className="flex items-center gap-[10px]">
                     <div className="bg-[#FFF9E6] rounded-[6px] px-[8px] py-[4px]">
-                      <p className="font-['Poppins:Bold',sans-serif] text-[12px] text-[#FFC219]">x{item.quantity}</p>
+                      <p className="font-['Poppins:Bold',sans-serif] text-[12px] text-[#FFC219]">
+                        x{item.quantity}
+                      </p>
                     </div>
-                    <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-black">{item.name}</p>
+                    <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-black">
+                      {item.name}
+                    </p>
                   </div>
                   <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">
                     {(item.price * item.quantity).toFixed(2)}€
@@ -307,27 +381,43 @@ export default function OrderTracking() {
             {/* Pricing Summary */}
             <div className="mt-[15px] pt-[15px] border-t-2 border-[#E5E5E5] space-y-[8px]">
               <div className="flex justify-between items-center">
-                <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">Sous-total</p>
-                <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-black">{order.subtotal.toFixed(2)}€</p>
+                <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">
+                  Sous-total
+                </p>
+                <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-black">
+                  {order.subtotal.toFixed(2)}€
+                </p>
               </div>
-              
+
               {order.deliveryFee > 0 && (
                 <div className="flex justify-between items-center">
-                  <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">Frais de livraison</p>
-                  <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-black">{order.deliveryFee.toFixed(2)}€</p>
+                  <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">
+                    Frais de livraison
+                  </p>
+                  <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-black">
+                    {order.deliveryFee.toFixed(2)}€
+                  </p>
                 </div>
               )}
-              
+
               {order.discount > 0 && (
                 <div className="flex justify-between items-center">
-                  <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#52FB1E]">Réduction</p>
-                  <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#52FB1E]">-{order.discount.toFixed(2)}€</p>
+                  <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#52FB1E]">
+                    Réduction
+                  </p>
+                  <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#52FB1E]">
+                    -{order.discount.toFixed(2)}€
+                  </p>
                 </div>
               )}
-              
+
               <div className="flex justify-between items-center pt-[8px] border-t border-[#F5F5F5]">
-                <p className="font-['Poppins:Bold',sans-serif] text-[16px] text-black">Total</p>
-                <p className="font-['Poppins:Bold',sans-serif] text-[18px] text-[#FFC219]">{order.total.toFixed(2)}€</p>
+                <p className="font-['Poppins:Bold',sans-serif] text-[16px] text-black">
+                  Total
+                </p>
+                <p className="font-['Poppins:Bold',sans-serif] text-[18px] text-[#FFC219]">
+                  {order.total.toFixed(2)}€
+                </p>
               </div>
             </div>
           </div>
@@ -342,24 +432,36 @@ export default function OrderTracking() {
               <div className="flex items-center gap-[12px] bg-[#F8F8F8] rounded-[10px] p-[12px]">
                 <User className="size-[18px] text-[#FFC219]" />
                 <div>
-                  <p className="font-['Poppins:Regular',sans-serif] text-[11px] text-[#999]">Client</p>
-                  <p className="font-['Poppins:Medium',sans-serif] text-[13px] text-black">{order.customerName}</p>
+                  <p className="font-['Poppins:Regular',sans-serif] text-[11px] text-[#999]">
+                    Client
+                  </p>
+                  <p className="font-['Poppins:Medium',sans-serif] text-[13px] text-black">
+                    {order.customerName}
+                  </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-[12px] bg-[#F8F8F8] rounded-[10px] p-[12px]">
                 <Phone className="size-[18px] text-[#FFC219]" />
                 <div>
-                  <p className="font-['Poppins:Regular',sans-serif] text-[11px] text-[#999]">Téléphone</p>
-                  <p className="font-['Poppins:Medium',sans-serif] text-[13px] text-black">{order.customerPhone}</p>
+                  <p className="font-['Poppins:Regular',sans-serif] text-[11px] text-[#999]">
+                    Téléphone
+                  </p>
+                  <p className="font-['Poppins:Medium',sans-serif] text-[13px] text-black">
+                    {order.customerPhone}
+                  </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-[12px] bg-[#F8F8F8] rounded-[10px] p-[12px]">
                 <CreditCard className="size-[18px] text-[#FFC219]" />
                 <div>
-                  <p className="font-['Poppins:Regular',sans-serif] text-[11px] text-[#999]">Paiement</p>
-                  <p className="font-['Poppins:Medium',sans-serif] text-[13px] text-black">{order.paymentMethod}</p>
+                  <p className="font-['Poppins:Regular',sans-serif] text-[11px] text-[#999]">
+                    Paiement
+                  </p>
+                  <p className="font-['Poppins:Medium',sans-serif] text-[13px] text-black">
+                    {order.paymentMethod}
+                  </p>
                 </div>
               </div>
             </div>

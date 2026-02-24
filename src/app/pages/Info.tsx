@@ -1,5 +1,5 @@
-import { Link } from 'react-router';
-import { ChevronLeft, User, Mail, Phone, MapPin } from 'lucide-react';
+import { Link } from "react-router";
+import { ChevronLeft, User, Mail, Phone, MapPin } from "lucide-react";
 
 export default function Info() {
   return (
@@ -11,7 +11,9 @@ export default function Info() {
             <Link to="/account" className="cursor-pointer">
               <ChevronLeft className="size-[24px] text-black" />
             </Link>
-            <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic text-[18px] text-black">Mes informations</p>
+            <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic text-[18px] text-black">
+              Mes informations
+            </p>
             <div className="w-[24px]" />
           </div>
         </div>
@@ -86,7 +88,7 @@ export default function Info() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="29000"
+                  defaultValue="53000"
                   className="w-full px-[15px] py-[12px] border-[1.5px] border-[#E5E5E5] rounded-[8px] font-['Poppins:Regular',sans-serif] text-[14px] focus:outline-none focus:border-[#FFC219]"
                 />
               </div>
@@ -96,7 +98,7 @@ export default function Info() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="Quimper"
+                  defaultValue="Laval"
                   className="w-full px-[15px] py-[12px] border-[1.5px] border-[#E5E5E5] rounded-[8px] font-['Poppins:Regular',sans-serif] text-[14px] focus:outline-none focus:border-[#FFC219]"
                 />
               </div>

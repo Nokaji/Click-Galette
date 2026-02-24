@@ -1,140 +1,157 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
-import { Mail, Lock, Eye, EyeOff, ChevronLeft } from 'lucide-react';
-import imgFrame18 from "figma:asset/5e547f54fadc03b9fd29c1364208636108e77c0c.png";
+import { type FormEvent, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { ChevronLeft, Chrome, Facebook, Figma } from "lucide-react";
 
 export default function Login() {
   const navigate = useNavigate();
-  const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = (e: FormEvent) => {
     e.preventDefault();
-    // En production, gérer l'authentification
-    navigate('/account');
+    navigate("/account");
   };
 
   return (
-    <div className="bg-gradient-to-br from-[#FFF9E6] to-white content-stretch flex flex-col gap-[10px] items-center justify-center overflow-clip py-[10px] relative size-full">
-      <div className="content-stretch flex flex-[1_0_0] flex-col items-center min-h-px min-w-px overflow-clip relative w-full">
-        {/* Back button */}
-        <div className="absolute top-[20px] left-[20px] z-10">
-          <Link to="/account" className="bg-white rounded-full p-[10px] shadow-md hover:shadow-lg transition-all">
-            <ChevronLeft className="size-[24px] text-black" />
-          </Link>
-        </div>
-
-        <div className="flex-[1_0_0] min-h-px min-w-px relative w-full">
-          <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-            <div className="content-stretch flex flex-col gap-[25px] items-center justify-center px-[20px] py-[40px] relative w-full">
-              {/* Logo */}
-              <div className="mb-[10px]">
-                <div className="h-[120px] w-[220px] relative shadow-lg rounded-[10px] overflow-hidden">
-                  <img alt="Click & Galette" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgFrame18} />
-                </div>
-              </div>
-
-              <div className="text-center mb-[5px]">
-                <p className="font-['Poppins:Bold',sans-serif] text-[26px] text-black mb-[5px]">Bon retour ! 👋</p>
-                <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-[#666]">Connectez-vous pour commander vos galettes</p>
-              </div>
-              
-              {/* Social login buttons */}
-              <div className="space-y-[12px] w-full max-w-[340px]">
-                <button className="w-full bg-white border-2 border-[#E5E5E5] rounded-[12px] shadow-sm p-[14px] flex items-center gap-[12px] justify-center hover:border-[#FFC219] hover:shadow-md transition-all">
-                  <span className="text-[20px]">🔍</span>
-                  <span className="font-['Poppins:Medium',sans-serif] text-[15px] text-[#414651]">Continuer avec Google</span>
-                </button>
-                
-                <button className="w-full bg-black rounded-[12px] shadow-sm p-[14px] flex items-center gap-[12px] justify-center hover:bg-gray-800 transition-all">
-                  <span className="text-[20px]">🍎</span>
-                  <span className="font-['Poppins:Medium',sans-serif] text-[15px] text-white">Continuer avec Apple</span>
-                </button>
-              </div>
-
-              {/* Divider */}
-              <div className="relative w-full max-w-[340px]">
-                <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-[#E5E5E5]" />
-                <div className="relative bg-gradient-to-br from-[#FFF9E6] to-white w-[60px] mx-auto px-[10px]">
-                  <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-[#666] text-center">ou</p>
-                </div>
-              </div>
-
-              {/* Login form */}
-              <form onSubmit={handleLogin} className="space-y-[15px] w-full max-w-[340px]">
-                <div>
-                  <label className="font-['Poppins:Medium',sans-serif] text-[14px] text-black mb-[8px] block">
-                    Email
-                  </label>
-                  <div className="relative">
-                    <Mail className="absolute left-[15px] top-1/2 -translate-y-1/2 size-[20px] text-[#999]" />
-                    <input 
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="votre.email@exemple.com"
-                      className="w-full border-2 border-[#E5E5E5] rounded-[12px] pl-[45px] pr-[15px] py-[14px] font-['Poppins:Regular',sans-serif] text-[14px] focus:outline-none focus:border-[#FFC219] transition-colors" 
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="font-['Poppins:Medium',sans-serif] text-[14px] text-black mb-[8px] block">
-                    Mot de passe
-                  </label>
-                  <div className="relative">
-                    <Lock className="absolute left-[15px] top-1/2 -translate-y-1/2 size-[20px] text-[#999]" />
-                    <input 
-                      type={showPassword ? 'text' : 'password'}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••"
-                      className="w-full border-2 border-[#E5E5E5] rounded-[12px] pl-[45px] pr-[45px] py-[14px] font-['Poppins:Regular',sans-serif] text-[14px] focus:outline-none focus:border-[#FFC219] transition-colors" 
-                      required
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-[15px] top-1/2 -translate-y-1/2 text-[#999] hover:text-[#666]"
-                    >
-                      {showPassword ? <EyeOff className="size-[20px]" /> : <Eye className="size-[20px]" />}
-                    </button>
-                  </div>
-                </div>
-
-                <Link to="/forgot" className="font-['Poppins:Medium',sans-serif] text-[13px] text-[#FFC219] hover:text-[#FFD145] block text-right">
-                  Mot de passe oublié ?
-                </Link>
-
-                <button 
-                  type="submit"
-                  className="w-full bg-[#FFC219] hover:bg-[#FFD145] border-2 border-[#FFC219] shadow-lg rounded-[12px] py-[16px] transition-all hover:shadow-xl"
-                >
-                  <span className="font-['Poppins:Bold',sans-serif] text-[16px] text-white">Se connecter</span>
-                </button>
-              </form>
-
-              {/* Sign up link */}
-              <div className="flex gap-[8px] items-center justify-center">
-                <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-[#666]">Pas encore de compte ?</p>
-                <Link to="/signup" className="font-['Poppins:Medium',sans-serif] text-[14px] text-[#FFC219] hover:text-[#FFD145] hover:underline">
-                  S'inscrire
-                </Link>
-              </div>
-
-              {/* Info message */}
-              <div className="bg-white border border-[#E5E5E5] rounded-[12px] p-[12px] w-full max-w-[340px]">
-                <p className="font-['Poppins:Regular',sans-serif] text-[11px] text-[#666] text-center">
-                  🔒 Vos données sont sécurisées et protégées
-                </p>
-              </div>
+    <div className="bg-gradient-to-b from-[#FFF9E6] to-white flex size-full flex-col items-center gap-[10px] overflow-clip py-[10px]">
+      <div className="flex min-h-px min-w-px flex-[1_0_0] flex-col items-start overflow-clip relative w-full">
+        <div className="h-[30px] w-full shrink-0" />
+        <div className="border-b border-[rgba(0,0,0,0.15)] h-[58px] w-full pb-px">
+          <div className="flex h-[57px] items-center justify-center px-[20px]">
+            <div className="flex w-full items-center justify-between">
+              <Link to="/account" className="block size-[24px]">
+                <ChevronLeft className="size-[24px] text-black stroke-[1.75]" />
+              </Link>
+              <p className="font-['Poppins:Medium',sans-serif] text-[36px] leading-[normal] text-black">
+                Connexion
+              </p>
+              <div className="w-[24px]" />
             </div>
           </div>
         </div>
+
+        <div className="flex min-h-px min-w-px flex-[1_0_0] flex-col items-center justify-center gap-[30px] overflow-clip px-[15px] py-[62px] w-full">
+          <div className="flex flex-col items-center justify-center gap-[10px] text-[#0A3749]">
+            <p className="font-['Nunito:Medium',sans-serif] text-[22px] leading-[normal]">
+              Bon retour ! 👋
+            </p>
+            <p className="w-[360px] max-w-full text-center font-['Nunito:Medium',sans-serif] text-[14px] leading-[normal]">
+              Connectez-vous pour commander vos galettes
+            </p>
+          </div>
+
+          <div className="w-full px-[20px] max-w-[368px] space-y-[20px]">
+            <button
+              type="button"
+              className="w-full rounded-[8px] border border-[#D5D7DA] bg-white px-[16px] py-[10px] shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)]"
+            >
+              <span className="flex items-center justify-center gap-[12px] font-['Inter:Semi_Bold',sans-serif] text-[16px] leading-[24px] text-[#414651]">
+                <Chrome className="size-[24px]" />
+                Se connecter avec Google
+              </span>
+            </button>
+            <button
+              type="button"
+              className="w-full rounded-[8px] bg-black px-[16px] py-[10px] shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)]"
+            >
+              <span className="flex items-center justify-center gap-[12px] font-['Inter:Semi_Bold',sans-serif] text-[16px] leading-[24px] text-white">
+                <Figma className="size-[24px]" />
+                Se connecter avec Figma
+              </span>
+            </button>
+            <button
+              type="button"
+              className="w-full rounded-[8px] bg-[#1877F2] px-[16px] py-[10px] shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)]"
+            >
+              <span className="flex items-center justify-center gap-[12px] font-['Inter:Semi_Bold',sans-serif] text-[16px] leading-[24px] text-white">
+                <Facebook className="size-[24px]" />
+                Se connecter avec Facebook
+              </span>
+            </button>
+          </div>
+
+          <div className="w-full max-w-[360px] flex items-center gap-[10px]">
+            <div className="h-px bg-black/70 flex-1" />
+            <span className="bg-white px-[10px] font-['Inter:Regular',sans-serif] text-[44px] leading-[normal] text-black">
+              ou
+            </span>
+            <div className="h-px bg-black/70 flex-1" />
+          </div>
+
+          <form
+            onSubmit={handleLogin}
+            className="w-full px-[20px] max-w-[368px] space-y-[10px]"
+          >
+            <div>
+              <label
+                htmlFor="email"
+                className="mb-[6px] block font-['Nunito:Medium',sans-serif] text-[14px] leading-[normal] text-[#0A3749]"
+              >
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="h-[40px] w-full rounded-[6px] border border-black/30 bg-white px-[10px] text-[#0A3749] outline-none focus:border-[#0071CE]"
+                required
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="password"
+                className="mb-[6px] block font-['Nunito:Medium',sans-serif] text-[14px] leading-[normal] text-[#0A3749]"
+              >
+                Mot de passe
+              </label>
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="h-[40px] w-full rounded-[6px] border border-black/30 bg-white px-[10px] text-[#0A3749] outline-none focus:border-[#0071CE]"
+                required
+              />
+            </div>
+
+            <div className="pt-[4px]">
+              <Link
+                to="/forgot-password"
+                className="font-['Poppins:Medium',sans-serif] text-[15px] leading-[normal] text-[#0071CE] underline"
+              >
+                Mot de passe oublié ?
+              </Link>
+            </div>
+
+            <div className="pt-[16px] flex justify-center">
+              <button
+                type="submit"
+                className="rounded-[8px] border border-[#FFC219] bg-[#FFC219] px-[18px] py-[8px] shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)]"
+              >
+                <span className="font-['Inter:Semi_Bold',sans-serif] text-[14px] leading-[20px] text-white">
+                  Se connecter
+                </span>
+              </button>
+            </div>
+          </form>
+
+          <div className="flex items-center gap-[10px] text-[16px]">
+            <p className="font-['Nunito:Medium',sans-serif] text-[#0A3749]">
+              Pas de compte ?
+            </p>
+            <Link
+              to="/signup"
+              className="font-['Poppins:Medium',sans-serif] text-[#0071CE] underline"
+            >
+              Inscrivez-vous
+            </Link>
+          </div>
+        </div>
       </div>
-      <div className="bg-black h-[5px] rounded-[100px] shrink-0 w-[134px]" />
+
+      <div className="h-[5px] w-[134px] shrink-0 rounded-[100px] bg-black" />
     </div>
   );
 }

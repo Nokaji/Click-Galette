@@ -97,7 +97,7 @@ export default function Home() {
 
           {/* Welcome message with stats */}
           <div className="content-stretch flex flex-col items-center justify-center overflow-clip px-[20px] relative shrink-0 w-full">
-            <div className="font-['Poppins:Regular',sans-serif] leading-[normal] not-italic relative shrink-0 text-[15px] text-black text-center tracking-[0.75px] w-full max-w-[340px] whitespace-pre-wrap mb-[15px]">
+            <div className="font-['Poppins:Regular',sans-serif] leading-[normal] not-italic relative shrink-0 text-[15px] text-black text-center tracking-[0.75px] w-full max-w-[340px] whitespace-pre-wrap m-6">
               <p className="mb-0">Bonjour Gourmand ! 🖐️</p>
               <p className="mb-0">&nbsp;</p>
               <p>Quelle galette va vous faire craquer aujourd'hui ?</p>

@@ -1,8 +1,8 @@
-import { Link } from 'react-router';
-import { Package, Clock, CheckCircle, XCircle } from 'lucide-react';
-import BottomNav from '../components/BottomNav';
+import { Link } from "react-router";
+import { Package, Clock, CheckCircle, XCircle } from "lucide-react";
+import BottomNav from "../components/BottomNav";
 
-type OrderStatus = 'in-progress' | 'completed' | 'cancelled';
+type OrderStatus = "in-progress" | "completed" | "cancelled";
 
 interface Order {
   id: string;
@@ -19,87 +19,93 @@ interface Order {
 // Mock orders
 const orders: Order[] = [
   {
-    id: '1',
-    orderNumber: '283947',
+    id: "1",
+    orderNumber: "283947",
     date: "Aujourd'hui",
-    time: '14:23',
-    status: 'in-progress',
-    deliveryMode: 'Livraison par drone 🚁',
+    time: "14:23",
+    status: "in-progress",
+    deliveryMode: "Livraison par drone 🚁",
     items: 5,
     total: 32.45,
-    estimatedTime: '10 min',
+    estimatedTime: "10 min",
   },
   {
-    id: '2',
-    orderNumber: '283812',
-    date: 'Hier',
-    time: '19:15',
-    status: 'completed',
-    deliveryMode: 'À emporter 🛍️',
+    id: "2",
+    orderNumber: "283812",
+    date: "Hier",
+    time: "19:15",
+    status: "completed",
+    deliveryMode: "À emporter 🛍️",
     items: 3,
-    total: 24.90,
+    total: 24.9,
   },
   {
-    id: '3',
-    orderNumber: '283654',
-    date: '20 Février',
-    time: '13:30',
-    status: 'completed',
-    deliveryMode: 'Livraison classique 🚗',
+    id: "3",
+    orderNumber: "283654",
+    date: "20 Février",
+    time: "13:30",
+    status: "completed",
+    deliveryMode: "Livraison classique 🚗",
     items: 7,
-    total: 45.20,
+    total: 45.2,
   },
   {
-    id: '4',
-    orderNumber: '283421',
-    date: '18 Février',
-    time: '20:45',
-    status: 'completed',
-    deliveryMode: 'Sur place 🍽️',
+    id: "4",
+    orderNumber: "283421",
+    date: "18 Février",
+    time: "20:45",
+    status: "completed",
+    deliveryMode: "Sur place 🍽️",
     items: 4,
-    total: 38.50,
+    total: 38.5,
   },
   {
-    id: '5',
-    orderNumber: '283189',
-    date: '15 Février',
-    time: '12:20',
-    status: 'cancelled',
-    deliveryMode: 'Livraison classique 🚗',
+    id: "5",
+    orderNumber: "283189",
+    date: "15 Février",
+    time: "12:20",
+    status: "cancelled",
+    deliveryMode: "Livraison classique 🚗",
     items: 2,
-    total: 18.90,
+    total: 18.9,
   },
 ];
 
 const getStatusBadge = (status: OrderStatus) => {
   switch (status) {
-    case 'in-progress':
+    case "in-progress":
       return (
         <div className="flex items-center gap-[6px] bg-[#FFF9E6] border border-[#FFC219] px-[10px] py-[5px] rounded-[6px]">
           <Clock className="size-[14px] text-[#FFC219]" />
-          <span className="font-['Poppins:Medium',sans-serif] text-[11px] text-[#FFC219]">En cours</span>
+          <span className="font-['Poppins:Medium',sans-serif] text-[11px] text-[#FFC219]">
+            En cours
+          </span>
         </div>
       );
-    case 'completed':
+    case "completed":
       return (
         <div className="flex items-center gap-[6px] bg-[#E8F9E8] border border-[#52FB1E] px-[10px] py-[5px] rounded-[6px]">
           <CheckCircle className="size-[14px] text-[#52FB1E]" />
-          <span className="font-['Poppins:Medium',sans-serif] text-[11px] text-[#52FB1E]">Terminée</span>
+          <span className="font-['Poppins:Medium',sans-serif] text-[11px] text-[#52FB1E]">
+            Terminée
+          </span>
         </div>
       );
-    case 'cancelled':
+    case "cancelled":
       return (
         <div className="flex items-center gap-[6px] bg-[#FFE8E8] border border-[#FF4444] px-[10px] py-[5px] rounded-[6px]">
           <XCircle className="size-[14px] text-[#FF4444]" />
-          <span className="font-['Poppins:Medium',sans-serif] text-[11px] text-[#FF4444]">Annulée</span>
+          <span className="font-['Poppins:Medium',sans-serif] text-[11px] text-[#FF4444]">
+            Annulée
+          </span>
         </div>
       );
   }
 };
 
 export default function Orders() {
-  const activeOrders = orders.filter(o => o.status === 'in-progress');
-  const pastOrders = orders.filter(o => o.status !== 'in-progress');
+  const activeOrders = orders.filter((o) => o.status === "in-progress");
+  const pastOrders = orders.filter((o) => o.status !== "in-progress");
 
   return (
     <div className="bg-white content-stretch flex flex-col gap-[10px] items-center justify-center overflow-clip py-[10px] relative size-full">
@@ -149,16 +155,28 @@ export default function Orders() {
 
                       <div className="bg-white/60 rounded-[10px] p-[12px] mb-[12px] space-y-[8px]">
                         <div className="flex items-center justify-between">
-                          <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">Mode de livraison</p>
-                          <p className="font-['Poppins:Medium',sans-serif] text-[13px] text-black">{order.deliveryMode}</p>
+                          <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">
+                            Mode de livraison
+                          </p>
+                          <p className="font-['Poppins:Medium',sans-serif] text-[13px] text-black">
+                            {order.deliveryMode}
+                          </p>
                         </div>
                         <div className="flex items-center justify-between">
-                          <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">Articles</p>
-                          <p className="font-['Poppins:Medium',sans-serif] text-[13px] text-black">{order.items} articles</p>
+                          <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">
+                            Articles
+                          </p>
+                          <p className="font-['Poppins:Medium',sans-serif] text-[13px] text-black">
+                            {order.items} articles
+                          </p>
                         </div>
                         <div className="flex items-center justify-between">
-                          <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">Total</p>
-                          <p className="font-['Poppins:Bold',sans-serif] text-[15px] text-[#FFC219]">{order.total.toFixed(2)}€</p>
+                          <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">
+                            Total
+                          </p>
+                          <p className="font-['Poppins:Bold',sans-serif] text-[15px] text-[#FFC219]">
+                            {order.total.toFixed(2)}€
+                          </p>
                         </div>
                       </div>
 
@@ -221,7 +239,7 @@ export default function Orders() {
                         </p>
                       </div>
 
-                      {order.status === 'completed' && (
+                      {order.status === "completed" && (
                         <button className="w-full mt-[10px] bg-[#FFF9E6] hover:bg-[#FFC219] border border-[#FFC219] py-[10px] rounded-[8px] font-['Poppins:Medium',sans-serif] text-[12px] text-[#FFC219] hover:text-white transition-all">
                           Commander à nouveau
                         </button>
@@ -240,7 +258,8 @@ export default function Orders() {
                   Aucune commande
                 </p>
                 <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-[#666] mb-[25px] px-[40px]">
-                  Vous n'avez pas encore passé de commande. Découvrez nos délicieuses galettes !
+                  Vous n'avez pas encore passé de commande. Découvrez nos
+                  délicieuses galettes !
                 </p>
                 <Link
                   to="/menu"
@@ -253,7 +272,7 @@ export default function Orders() {
           </div>
         </div>
 
-        <BottomNav active="order" />
+        <BottomNav active="account" />
       </div>
       <div className="bg-black h-[5px] rounded-[100px] shrink-0 w-[134px]" />
     </div>

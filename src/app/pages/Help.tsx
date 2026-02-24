@@ -1,22 +1,32 @@
-import { Link } from 'react-router';
-import { ChevronLeft, HelpCircle, MessageCircle, Phone, Mail } from 'lucide-react';
+import { Link } from "react-router";
+import {
+  ChevronLeft,
+  HelpCircle,
+  MessageCircle,
+  Phone,
+  Mail,
+} from "lucide-react";
 
 const faqItems = [
   {
-    question: 'Comment passer une commande ?',
-    answer: 'Parcourez notre menu, ajoutez des articles à votre panier, puis suivez les étapes pour choisir votre mode de récupération et finaliser votre commande.',
+    question: "Comment passer une commande ?",
+    answer:
+      "Parcourez notre menu, ajoutez des articles à votre panier, puis suivez les étapes pour choisir votre mode de récupération et finaliser votre commande.",
   },
   {
-    question: 'Quels sont les modes de paiement acceptés ?',
-    answer: 'Nous acceptons les cartes bancaires (Visa, Mastercard), PayPal et le paiement en espèces pour les commandes à emporter.',
+    question: "Quels sont les modes de paiement acceptés ?",
+    answer:
+      "Nous acceptons les cartes bancaires (Visa, Mastercard), PayPal et le paiement en espèces pour les commandes à emporter.",
   },
   {
-    question: 'Puis-je modifier ma commande ?',
-    answer: 'Vous pouvez modifier votre commande dans les 5 minutes suivant sa validation. Après ce délai, contactez-nous directement.',
+    question: "Puis-je modifier ma commande ?",
+    answer:
+      "Vous pouvez modifier votre commande dans les 5 minutes suivant sa validation. Après ce délai, contactez-nous directement.",
   },
   {
-    question: 'Délai de livraison ?',
-    answer: 'Le délai moyen est de 20-30 minutes pour les livraisons et 15-20 minutes pour les commandes à emporter.',
+    question: "Délai de livraison ?",
+    answer:
+      "Le délai moyen est de 20-30 minutes pour les livraisons et 15-20 minutes pour les commandes à emporter.",
   },
 ];
 
@@ -30,7 +40,9 @@ export default function Help() {
             <Link to="/account" className="cursor-pointer">
               <ChevronLeft className="size-[24px] text-black" />
             </Link>
-            <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic text-[18px] text-black">Besoin d'aide</p>
+            <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic text-[18px] text-black">
+              Besoin d'aide
+            </p>
             <div className="w-[24px]" />
           </div>
         </div>
@@ -81,7 +93,10 @@ export default function Help() {
 
             <div className="space-y-[12px]">
               {faqItems.map((item, index) => (
-                <details key={index} className="bg-white border border-[#E5E5E5] rounded-[10px] p-[15px] group">
+                <details
+                  key={index}
+                  className="bg-white border border-[#E5E5E5] rounded-[10px] p-[15px] group"
+                >
                   <summary className="flex items-center justify-between cursor-pointer list-none">
                     <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black pr-[10px]">
                       {item.question}
@@ -99,11 +114,11 @@ export default function Help() {
           {/* Contact info */}
           <div className="bg-[#FFF9E6] border border-[#FFC219] rounded-[10px] p-[15px] space-y-[10px]">
             <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">
-              📍 Click & Galette Quimper
+              📍 Click & Galette Laval
             </p>
             <div className="space-y-[5px]">
               <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">
-                12 Place au Beurre, 29000 Quimper
+                12 Place au Beurre, 53000 Laval
               </p>
               <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">
                 📞 02 98 12 34 56
