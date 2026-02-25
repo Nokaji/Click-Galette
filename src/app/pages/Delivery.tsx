@@ -324,7 +324,7 @@ export default function Delivery() {
                     {selectedMode === "drone" ? "Info :" : "Astuce :"}
                   </span>{" "}
                   {selectedMode === "drone"
-                    ? "La livraison par drone est disponible dans un rayon de 5km autour de Quimper."
+                    ? "La livraison par drone est disponible dans un rayon de 5km autour de Laval."
                     : "Assurez-vous que l'adresse est correcte pour éviter tout problème de livraison."}
                 </p>
               </div>
