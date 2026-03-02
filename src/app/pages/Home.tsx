@@ -33,7 +33,7 @@ const testimonials = [
     id: 1,
     name: "Marie L.",
     rating: 5,
-    text: "Les meilleures galettes de Quimper ! Livraison rapide et toujours chaudes 🔥",
+    text: "Les meilleures galettes de Laval ! Livraison rapide et toujours chaudes 🔥",
     date: "Il y a 2 jours",
   },
   {

@@ -1,23 +1,25 @@
-import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
-import { CheckCircle2, Package, MapPin, Clock } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { CheckCircle2, Package, MapPin, Clock } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 export default function OrderConfirmation() {
   const navigate = useNavigate();
   const { items, total, clearCart } = useCart();
-  const [orderNumber] = useState(() => Math.floor(100000 + Math.random() * 900000));
+  const [orderNumber] = useState(() =>
+    Math.floor(100000 + Math.random() * 900000),
+  );
 
   useEffect(() => {
     // If no items in cart, redirect to menu
     if (items.length === 0) {
-      navigate('/menu');
+      navigate("/menu");
     }
   }, [items, navigate]);
 
   const handleNewOrder = () => {
     clearCart();
-    navigate('/menu');
+    navigate("/menu");
   };
 
   const orderNumberToTrack = orderNumber.toString();
@@ -29,7 +31,9 @@ export default function OrderConfirmation() {
         <div className="relative shrink-0 w-full border-b border-[rgba(0,0,0,0.15)]">
           <div className="content-stretch flex items-center justify-between px-[20px] py-[15px] relative w-full">
             <div className="w-[24px]" />
-            <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic text-[18px] text-black">Confirmation</p>
+            <p className="font-['Poppins:Medium',sans-serif] leading-[normal] not-italic text-[18px] text-black">
+              Confirmation
+            </p>
             <div className="w-[24px]" />
           </div>
         </div>
@@ -42,7 +46,9 @@ export default function OrderConfirmation() {
               <CheckCircle2 className="size-[60px] text-[#52FB1E]" />
             </div>
             <div className="text-center space-y-[5px]">
-              <p className="font-['Poppins:Bold',sans-serif] text-[24px] text-black">Commande validée !</p>
+              <p className="font-['Poppins:Bold',sans-serif] text-[24px] text-black">
+                Commande validée !
+              </p>
               <p className="font-['Poppins:Regular',sans-serif] text-[14px] text-[#666]">
                 Votre commande a été passée avec succès
               </p>
@@ -51,8 +57,12 @@ export default function OrderConfirmation() {
 
           {/* Order Number */}
           <div className="bg-[#FFF9E6] border-2 border-[#FFC219] rounded-[15px] p-[20px] w-full text-center space-y-[8px]">
-            <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">Numéro de commande</p>
-            <p className="font-['Poppins:Bold',sans-serif] text-[28px] text-[#FFC219]">#{orderNumber}</p>
+            <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">
+              Numéro de commande
+            </p>
+            <p className="font-['Poppins:Bold',sans-serif] text-[28px] text-[#FFC219]">
+              #{orderNumber}
+            </p>
             <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">
               Conservez ce numéro pour suivre votre commande
             </p>
@@ -65,9 +75,11 @@ export default function OrderConfirmation() {
                 <Package className="size-[20px] text-[#FFC219]" />
               </div>
               <div>
-                <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">Articles</p>
+                <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">
+                  Articles
+                </p>
                 <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">
-                  {items.length} article{items.length > 1 ? 's' : ''}
+                  {items.length} article{items.length > 1 ? "s" : ""}
                 </p>
               </div>
             </div>
@@ -77,7 +89,9 @@ export default function OrderConfirmation() {
                 <Clock className="size-[20px] text-[#FFC219]" />
               </div>
               <div>
-                <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">Temps estimé</p>
+                <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">
+                  Temps estimé
+                </p>
                 <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">
                   Prêt dans 15-20 minutes
                 </p>
@@ -89,9 +103,11 @@ export default function OrderConfirmation() {
                 <MapPin className="size-[20px] text-[#FFC219]" />
               </div>
               <div>
-                <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">Lieu de retrait</p>
+                <p className="font-['Poppins:Medium',sans-serif] text-[14px] text-black">
+                  Lieu de retrait
+                </p>
                 <p className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#666]">
-                  12 Place au Beurre, 29000 Quimper
+                  12 Place au Beurre, 29000 Laval
                 </p>
               </div>
             </div>
@@ -100,7 +116,9 @@ export default function OrderConfirmation() {
           {/* Total */}
           <div className="w-full border-t border-[#E5E5E5] pt-[15px]">
             <div className="flex justify-between items-center">
-              <p className="font-['Poppins:Medium',sans-serif] text-[18px] text-black">Total payé</p>
+              <p className="font-['Poppins:Medium',sans-serif] text-[18px] text-black">
+                Total payé
+              </p>
               <p className="font-['Poppins:Bold',sans-serif] text-[24px] text-[#FFC219]">
                 {total.toFixed(2)}€
               </p>

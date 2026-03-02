@@ -235,7 +235,7 @@ export default function OrderTracking() {
                   <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">
                     Click & Galette
                     <br />
-                    12 Place au Beurre, 29000 Quimper
+                    12 Place au Beurre, 29000 Laval
                   </p>
                 </div>
               </div>
@@ -251,7 +251,7 @@ export default function OrderTracking() {
                   <p className="font-['Poppins:Regular',sans-serif] text-[12px] text-[#666]">
                     Click & Galette
                     <br />
-                    12 Place au Beurre, 29000 Quimper
+                    12 Place au Beurre, 29000 Laval
                     <br />
                     Table N° à confirmer sur place
                   </p>
